@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "title": "BTC Decoder — Bitcoin Transaction Decoder",
+    "description": "Decode and understand Bitcoin transactions visually. Paste a TXID or raw hex and learn how the protocol works."
+  },
+  "header": {
+    "title": "BTC Decoder",
+    "subtitle": "Understand Bitcoin transactions from the inside"
+  },
+  "input": {
+    "placeholder": "Paste a TXID or raw transaction hex...",
+    "decode": "Decode",
+    "or": "or try an example:",
+    "exampleSegwit": "SegWit Transaction",
+    "exampleLegacy": "Legacy Transaction",
+    "exampleTaproot": "Taproot Transaction",
+    "errorEmpty": "Paste a TXID or raw transaction hex to decode.",
+    "errorInvalid": "This doesn't look like a valid TXID or raw transaction hex. Check and try again.",
+    "errorFetch": "Could not fetch this transaction. Check the TXID and try again.",
+    "detecting": "Detecting input type..."
+  },
+  "modes": {
+    "standard": "Standard",
+    "advanced": "Advanced"
+  },
+  "tx": {
+    "summary": "Summary",
+    "inputs": "Inputs",
+    "outputs": "Outputs",
+    "metadata": "Metadata",
+    "bytemap": "Byte Map",
+    "totalValue": "Total Value",
+    "fee": "Fee",
+    "feeRate": "Fee Rate",
+    "size": "Size",
+    "virtualSize": "Virtual Size",
+    "weight": "Weight",
+    "confirmations": "Confirmations",
+    "confirmed": "Confirmed",
+    "unconfirmed": "Unconfirmed",
+    "date": "Date",
+    "version": "Version",
+    "locktime": "Locktime",
+    "rbf": "RBF (Replace-by-Fee)",
+    "segwit": "SegWit",
+    "inputCount": "Input Count",
+    "outputCount": "Output Count",
+    "from": "From",
+    "to": "To",
+    "value": "Value",
+    "script": "Script Type",
+    "sequence": "Sequence",
+    "index": "Index",
+    "change": "Likely change",
+    "yes": "Yes",
+    "no": "No",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "signaled": "Signaled",
+    "notSignaled": "Not signaled",
+    "unknown": "Unknown",
+    "satsvB": "sat/vB",
+    "bytes": "bytes",
+    "vbytes": "vbytes",
+    "wu": "WU"
+  },
+  "explain": {
+    "version": "The transaction version number. Most transactions today use version 1 or 2. Version 2 is required for features like RBF (Replace-by-Fee).",
+    "locktime": "Defines the earliest time or block height when this transaction can be included in a block. A value of 0 means no restriction.",
+    "rbf": "Replace-by-Fee allows the sender to replace this transaction with one that pays a higher fee, before it gets confirmed. It's signaled when any input has a sequence number below 0xFFFFFFFE.",
+    "segwit": "Segregated Witness separates the signature data from the transaction, making it smaller and fixing a bug called transaction malleability. SegWit transactions are cheaper to send.",
+    "fee": "The difference between total input value and total output value. This is the miner's incentive to include your transaction in a block.",
+    "feeRate": "Fee per virtual byte. This determines your transaction's priority. Higher fee rates get confirmed faster.",
+    "size": "The raw transaction size in bytes, as it appears on the network.",
+    "virtualSize": "The effective size used for fee calculation. SegWit transactions have a smaller virtual size than their raw size, which is why they're cheaper.",
+    "weight": "A more precise measure of transaction size introduced by SegWit. 1 vbyte = 4 weight units. The block limit is 4,000,000 WU.",
+    "input": "An input references a previous transaction output (UTXO) that is being spent. Think of it as 'where the bitcoin is coming from.'",
+    "output": "An output defines where bitcoin is going and how much. Unspent outputs (UTXOs) can be spent by future transactions.",
+    "script": "The script type determines how the output can be spent. Different types offer different features and fee costs.",
+    "sequence": "A per-input field originally designed for transaction replacement. Now used to signal RBF and relative timelocks.",
+    "P2PKH": "Pay-to-Public-Key-Hash: The original Bitcoin address format (starts with 1). Requires a signature and public key to spend.",
+    "P2SH": "Pay-to-Script-Hash: Allows complex spending conditions (like multisig). Address starts with 3.",
+    "P2WPKH": "Pay-to-Witness-Public-Key-Hash: Native SegWit for single-key. Address starts with bc1q. Cheaper than P2PKH.",
+    "P2WSH": "Pay-to-Witness-Script-Hash: Native SegWit for scripts. Address starts with bc1q. Cheaper than P2SH.",
+    "P2TR": "Pay-to-Taproot: The newest address type (starts with bc1p). Offers better privacy and efficiency, especially for complex scripts.",
+    "OP_RETURN": "A special output type used to embed data in the blockchain. These outputs are unspendable."
+  },
+  "advanced": {
+    "title": "Byte-by-Byte Breakdown",
+    "description": "Hover over or tap any colored segment to see what it represents. Each color corresponds to a different field in the transaction structure.",
+    "field": "Field",
+    "rawHex": "Raw Hex",
+    "decoded": "Decoded Value",
+    "explanation": "What this means"
+  },
+  "footer": {
+    "madeBy": "Built by",
+    "poweredBy": "Data from",
+    "educational": "Educational tool — not financial advice"
+  }
+}
