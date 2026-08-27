@@ -18,6 +18,15 @@ export default function Header() {
     <header className="border-b border-card-border bg-card/50 backdrop-blur-sm sticky top-0 z-50">
       <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
+          <a
+            href="https://letabuild.com"
+            className="flex items-center justify-center w-8 h-8 rounded-lg border border-card-border text-muted hover:text-foreground hover:border-accent/50 transition-colors shrink-0"
+            title="letabuild.com"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </a>
           <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center font-mono font-bold text-black text-sm">
             B
           </div>
